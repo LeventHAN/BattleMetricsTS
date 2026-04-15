@@ -1,0 +1,56 @@
+{
+  "name": "@leventhan/battlemetrics-ts",
+  "version": "1.0.0",
+  "description": "A TypeScript-first BattleMetrics API client with object-only endpoint methods.",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "docs/API-COVERAGE.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts --clean --sourcemap",
+    "docs:coverage": "tsx scripts/generate-api-coverage.ts",
+    "test": "npm run typecheck && npm run test:unit && npm run test:contract && npm run build && npm run test:types",
+    "test:contract": "node --test --experimental-test-isolation=none --import tsx \"test/contract/*.test.ts\"",
+    "test:live:mutation": "node --test --experimental-test-isolation=none --import tsx \"test/live/mutation/*.test.ts\"",
+    "test:live:read": "node --test --experimental-test-isolation=none --import tsx \"test/live/read/*.test.ts\"",
+    "test:unit": "node --test --experimental-test-isolation=none --import tsx \"test/unit/*.test.ts\"",
+    "test:types": "tsd",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "battlemetrics",
+    "battlemetrics-client",
+    "typescript",
+    "json-api"
+  ],
+  "author": "curse",
+  "license": "ISC",
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@types/node": "^22.17.0",
+    "tsd": "^0.32.0",
+    "tsx": "^4.20.0",
+    "tsup": "^8.5.0",
+    "typescript": "^5.9.0"
+  },
+  "tsd": {
+    "directory": "test-d"
+  }
+}
